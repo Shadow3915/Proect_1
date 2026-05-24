@@ -1,0 +1,148 @@
+﻿@page
+@model Proect_1.Pages.Employer.DashboardModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Кабинет работодателя</h1>
+        <span class="text-muted">Администратор: Sergeev</span>
+    </div>
+
+    <div class="card shadow-sm p-4 mb-4 border-0" style="background-color: #f8f9fa;">
+        <h3 class="mb-3 text-danger">Опубликовать новую вакансию</h3>
+        <form method="post" asp-page-handler="CreateVacancy">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label fw-bold">Название вакансии</label>
+                    <input name="Title" class="form-control" placeholder="Напр: Токарь 5 разряда" required />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label fw-bold">Зарплата</label>
+                    <input name="Salary" class="form-control" placeholder="от 80 000 руб." required />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label fw-bold">Действие</label>
+                    <button type="submit" class="btn btn-danger w-100">Опубликовать</button>
+                </div>
+                <div class="col-12 mb-3">
+                    <label class="form-label fw-bold">Описание и требования</label>
+                    <textarea name="Description" class="form-control" rows="2" placeholder="Опыт работы, разряд, условия..."></textarea>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="mb-5">
+        <h3 class="mb-3 text-primary">Ваши активные вакансии:</h3>
+        @if (Model.MyVacancies != null && Model.MyVacancies.Any())
+        {
+            <div class="row">
+                @foreach (var v in Model.MyVacancies)
+                {
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 border-start border-danger border-4 shadow-sm p-3 position-relative">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <h5 class="fw-bold text-dark mb-1">@v.Title</h5>
+                                <span class="badge bg-light text-success border">@v.Salary</span>
+                            </div>
+                            <p class="text-muted small mb-2 text-truncate-2">@v.Description</p>
+                            <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                                <small class="text-muted">@v.CreatedAt.ToShortDateString()</small>
+                                <form method="post" asp-page-handler="DeleteVacancy" onsubmit="return confirm('Удалить вакансию?')">
+                                    <input type="hidden" name="vacancyId" value="@v.Id" />
+                                    <button type="submit" class="btn btn-link text-danger p-0 small text-decoration-none">Удалить</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-light border text-center">Вы еще не опубликовали ни одной вакансии.</div>
+        }
+    </div>
+
+    <div class="card shadow-sm p-4 border-0">
+        <h3 class="mb-3">Заявки соискателей:</h3>
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ФИО</th>
+                        <th>Город / Возраст</th>
+                        <th>Профессия</th>
+                        <th>Анкета</th>
+                        <th>Контакты</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var applicant in Model.Applicants)
+                    {
+                        <tr>
+                            <td><strong>@applicant.LastName @applicant.FirstName @applicant.MiddleName</strong></td>
+                            <td>
+                                <span class="d-block">@applicant.City</span>
+                                <small class="text-muted">@applicant.BirthDate.ToShortDateString()</small>
+                            </td>
+                            <td><span class="badge bg-secondary">@applicant.Profession</span></td>
+                            <td class="text-center">
+                                @if (!string.IsNullOrEmpty(applicant.AboutMe))
+                                {
+                                    <button type="button" class="btn btn-sm btn-outline-info"
+                                            onclick="showAboutMe('@applicant.FirstName', '@applicant.AboutMe')">
+                                        Прочитать
+                                    </button>
+                                }
+                                else { <span class="text-muted small">Нет инфо</span> }
+                            </td>
+                            <td>
+                                <small class="d-block">@applicant.Email</small>
+                                <strong>@applicant.Phone</strong>
+                            </td>
+                            <td>
+                                <span class="badge @(applicant.Status == "Принято" ? "bg-success" : applicant.Status == "Отклонено" ? "bg-danger" : "bg-warning text-dark")">
+                                    @applicant.Status
+                                </span>
+                            </td>
+                            <td>
+                                @if (applicant.Status == "На рассмотрении")
+                                {
+                                    <form method="post">
+                                        <input type="hidden" name="id" value="@applicant.Id" />
+                                        <div class="d-flex gap-2 justify-content-center">
+                                            <button type="submit" asp-page-handler="Accept" class="btn btn-sm btn-success px-3">Принять</button>
+                                            <button type="submit" asp-page-handler="Reject" class="btn btn-sm btn-danger px-3">Отклонить</button>
+                                        </div>
+                                    </form>
+                                }
+                                else { <span class="text-muted small">Обработано</span> }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showAboutMe(name, text) {
+        alert("Дополнительная информация от " + name + ":\n\n" + text);
+    }
+</script>
+
+<style>
+    .table thead th { vertical-align: middle; text-align: center; }
+    .text-truncate-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .btn:hover { opacity: 0.8; }
+    .border-left-danger { border-left: 4px solid #dc3545 !important; }
+</style>

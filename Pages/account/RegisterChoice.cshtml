@@ -1,0 +1,21 @@
+﻿@page
+@model Proect_1.Pages.account.RegisterChoiceModel
+<div class="container">
+    <h1>Регистрация</h1>
+    <p>Выберите вашу роль:</p>
+
+    <form method="post">
+        <div>
+            <input type="radio" id="applicant" name="Role" value="applicant" checked />
+            <label for="applicant">Соискатель</label>
+        </div>
+        <div>
+            <input type="radio" id="employer" name="Role" value="employer" />
+            <label for="employer">Работодатель</label>
+        </div>
+
+        <button type="submit">Продолжить</button>
+    </form>
+
+    <p style="color:red">@Model.Message</p>
+</div>

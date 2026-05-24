@@ -1,0 +1,125 @@
+﻿@page "{id:int}"
+@model Proect_1.Pages.Applicant.DashboardModel
+@{
+    ViewData["Title"] = "Личный кабинет соискателя";
+}
+
+<div class="container mt-5 mb-5" style="max-width: 800px;">
+    @if (Model.Applicant != null)
+    {
+        <div class="card shadow border-0 p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2>Здравствуйте, @Model.Applicant.FirstName!</h2>
+                <span class="badge bg-info text-dark">ID: @Model.Applicant.Id</span>
+            </div>
+            <p class="text-muted">Добро пожаловать в ваш личный кабинет.</p>
+            <hr />
+
+            <div class="my-4">
+                <h5 class="mb-3">Текущий статус вашей заявки:</h5>
+                @if (Model.Applicant.Status == "Принято")
+                {
+                    <div class="alert alert-success border-success p-4">
+                        <div class="d-flex align-items-center">
+                            <h1 class="me-3">✅</h1>
+                            <div>
+                                <h3 class="alert-heading">Принято!</h3>
+                                <p class="mb-0">Работодатель одобрил вашу кандидатуру. Ждите звонка по номеру: <strong>@Model.Applicant.Phone</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else if (Model.Applicant.Status == "Отклонено")
+                {
+                    <div class="alert alert-danger border-danger p-4">
+                        <div class="d-flex align-items-center">
+                            <h1 class="me-3">❌</h1>
+                            <div>
+                                <h3 class="alert-heading">Отклонено</h3>
+                                <p class="mb-0">К сожалению, ваша кандидатура не подошла в данный момент.</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning border-warning p-4">
+                        <div class="d-flex align-items-center">
+                            <h1 class="me-3">⏳</h1>
+                            <div>
+                                <h3 class="alert-heading">На рассмотрении</h3>
+                                <p class="mb-0">Ваша анкета ожидает проверки отделом кадров.</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <ul class="nav nav-tabs mb-3" id="profileTabs" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" id="main-tab" data-bs-toggle="tab" data-bs-target="#main" type="button">Основное</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="about-tab" data-bs-toggle="tab" data-bs-target="#about" type="button">О себе</button>
+                </li>
+            </ul>
+
+            <div class="tab-content border p-3 rounded bg-light mb-4" id="profileTabsContent">
+                <div class="tab-pane fade show active" id="main" role="tabpanel">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <p><strong>Профессия:</strong> <span class="badge bg-secondary">@Model.Applicant.Profession</span></p>
+                            <p><strong>Email:</strong> @Model.Applicant.Email</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p><strong>Город:</strong> @Model.Applicant.City</p>
+                            <p><strong>Телефон:</strong> @Model.Applicant.Phone</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-pane fade" id="about" role="tabpanel">
+                    <p><strong>Образование:</strong> @(string.IsNullOrEmpty(Model.Applicant.Education) ? "Не указано" : Model.Applicant.Education)</p>
+                    <p><strong>Воинский учет:</strong> @(string.IsNullOrEmpty(Model.Applicant.Military) ? "Не указано" : Model.Applicant.Military)</p>
+                    <p><strong>Иностранные языки:</strong> @(string.IsNullOrEmpty(Model.Applicant.Languages) ? "Не указано" : Model.Applicant.Languages)</p>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h5 class="mb-3 text-primary">Другие актуальные предложения завода:</h5>
+                <div class="list-group">
+                    @if (Model.AllVacancies != null && Model.AllVacancies.Any())
+                    {
+                        @foreach (var v in Model.AllVacancies)
+                        {
+                            <div class="list-group-item list-group-item-action border-start border-4 @(v.Title == Model.Applicant.Profession ? "border-success" : "border-danger")">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1 fw-bold">@v.Title</h6>
+                                    <small class="text-success fw-bold">@v.Salary</small>
+                                </div>
+                                <p class="mb-1 small text-muted">@v.Description</p>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted italic small">Список вакансий обновляется...</p>
+                    }
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-5">
+                <a asp-page="/Index" class="btn btn-outline-secondary">На главную</a>
+                <a asp-page="/Applicant/Login" class="btn btn-danger">Выйти из кабинета</a>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .card { border-radius: 15px; }
+    .alert { border-radius: 10px; border-left-width: 5px; }
+    .nav-tabs .nav-link { color: #dc3545; }
+    .nav-tabs .nav-link.active { font-weight: bold; border-bottom: 3px solid #dc3545; }
+    .list-group-item { border-radius: 8px !important; margin-bottom: 5px; }
+</style>

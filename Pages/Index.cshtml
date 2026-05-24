@@ -1,0 +1,54 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Главная - ПАО завод «Красное знамя»";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4 fw-bold">Завод «Красное знамя»</h1>
+    <p class="lead">Информационная система подбора персонала</p>
+
+    <div class="mt-4 p-4 border rounded shadow-sm bg-white d-inline-block">
+        <h5 class="mb-3">Личный кабинет</h5>
+        <div class="d-flex justify-content-center gap-3">
+            <a asp-page="/Applicant/Login" class="btn btn-primary btn-lg px-4">
+                <i class="bi bi-person-badge"></i> Я соискатель
+            </a>
+            
+            <a asp-page="/Employer/Login" class="btn btn-dark btn-lg px-4">
+                <i class="bi bi-briefcase"></i> Я работодатель
+            </a>
+        </div>
+        <div class="mt-3">
+            <small class="text-muted">Нет аккаунта? <a asp-page="/Applicant/Register">Зарегистрироваться как соискатель</a></small>
+        </div>
+    </div>
+</div>
+
+<hr class="my-5" />
+
+<div class="container mb-5">
+    <h3 class="mb-4 text-center">Доступные вакансии (@Model.Vacancies.Count)</h3>
+    <div class="row">
+        @foreach (var v in Model.Vacancies)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary fw-bold">@v.Title</h5>
+                        <h6 class="card-subtitle mb-2 text-success">@v.Salary</h6>
+                        <p class="card-text text-muted" style="font-size: 0.85rem;">@v.Description</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        @* --- ИЗМЕНЕННАЯ СТРОКА ТУТ --- *@
+                        <a asp-page="/Applicant/Register"
+                               asp-route-vacancyName="@v.Title"
+                               class="btn btn-sm btn-outline-primary w-100">
+                            Откликнуться
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
