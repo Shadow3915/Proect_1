@@ -1,0 +1,74 @@
+/* Фоновый цвет всей страницы (очень светлый красный) */
+.site-bg {
+    background-color: #fdf2f2 !important;
+}
+
+/* Красная шапка */
+.header {
+    background-color: #b30000 !important;
+    padding: 10px 0;
+    border-bottom: 3px solid #800000;
+}
+
+/* Контейнер для контента (белый блок на красном фоне) */
+.card-box {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid #ffcccc;
+}
+
+/* Футер */
+.footer {
+    background-color: #b30000 !important;
+}
+
+/* Все кнопки делаем красными */
+.btn-success, .btn-primary {
+    background-color: #b30000 !important;
+    border-color: #800000 !important;
+}
+
+    .btn-success:hover, .btn-primary:hover {
+        background-color: #e60000 !important;
+        transform: translateY(-1px);
+    }
+
+/* Ссылки */
+a {
+    color: #b30000;
+}
+
+    a:hover {
+        color: #e60000;
+    }
+
+/* Заголовки */
+h1, h2, h3, h5 {
+    color: #b30000;
+    font-weight: bold;
+}
+.header {
+    background-color: #b30000 !important;
+    min-height: 70px; /* Фиксированная высота шапки */
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    height: 50px; /* Высота логотипа */
+    width: auto; /* Ширина подберется автоматически */
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+    /* Эффект при наведении на логотип */
+    .logo-img:hover {
+        transform: scale(1.05);
+    }
+
+.navbar-brand {
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    margin-right: 0; /* Убираем лишний отступ */
+}
